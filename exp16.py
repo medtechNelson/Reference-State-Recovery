@@ -5,7 +5,8 @@ Checks, for each angle theta (share of the alteration people have in common):
   2. the projection inequality (Prop 6 f): projecting the covariate-only
      estimate onto the centred set never moves it away from m0, and the
      Pythagorean form of that inequality holds;
-  3. how the gain of the centred estimate over the plug-in depends on theta.
+  3. how the gain of the centred estimate over the plug-in depends on theta;
+  4. how often the error stays within xi * ||m0||, where xi = radius / sigma_min.
 
 Run:  python3 exp16.py            (about 25 s; writes results/results16.json)
       python3 exp16.py --out PATH
@@ -51,6 +52,7 @@ def run(theta_deg, seed):
     common, specific = alteration_strengths(theta_deg)
 
     keys = ("err_plug", "err_cent", "err_cov", "err_cov_proj", "xi_ratio", "eps_over_rho",
+            "xi", "xic", "held_plug", "held_cent",
             "bnd_plug", "bnd_cent", "cov_cent", "cov_plug", "ident")
     out = {k: [] for k in keys}
     proj_n = proj_viol = proj_pyth_viol = 0
@@ -93,6 +95,12 @@ def run(theta_deg, seed):
             xi_cent = eps / smallest_singular_value(At)
             out["xi_ratio"].append(xi_cent / xi_plug)
             out["eps_over_rho"].append(eps / rho)
+            out["xi"].append(xi_plug)
+            out["xic"].append(xi_cent)
+            # does the error stay within xi * ||m0||? (held_plug, held_cent)
+            n0 = np.linalg.norm(m0)
+            out["held_plug"].append(np.linalg.norm(m_plug - m0) <= xi_plug * n0)
+            out["held_cent"].append(np.linalg.norm(m_cent - m0) <= xi_cent * n0)
             out["bnd_plug"].append(error_bound(xi_plug))
             out["bnd_cent"].append(error_bound(xi_cent))
 
@@ -136,6 +144,10 @@ def summarise(theta_deg, out, proj_n, proj_viol, proj_pyth_viol):
         med_err_cov=med("err_cov"),
         med_err_cov_proj=med("err_cov_proj"),
         med_xi_ratio=med("xi_ratio"),
+        med_xi=med("xi"),
+        med_xic=med("xic"),
+        held_plug=float(np.mean(out["held_plug"])),
+        held_cent=float(np.mean(out["held_cent"])),
         med_eps_over_rho=med("eps_over_rho"),
         unbounded_plug=frac_unbounded("bnd_plug"),
         unbounded_cent=frac_unbounded("bnd_cent"),

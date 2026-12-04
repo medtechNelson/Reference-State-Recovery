@@ -51,6 +51,8 @@ For each angle theta in {0, 15, ..., 90} degrees, cos²(theta) is the share of t
 | `err_ratio` | `med_err_cent / med_err_plug` |
 | `coverage_cent`, `coverage_plug` | share of people whose true reference lies inside the centred / norm-class set |
 | `med_eps_over_rho` | centred conformal radius relative to the uncentred one |
+| `med_xi`, `med_xic` | median xi = radius / σ_min for the plug-in (rho / σ_min(A′)) and the centred estimate (eps / σ_min(A′ − D̄)) |
+| `held_plug`, `held_cent` | share of people whose error is within xi · ‖m0‖ |
 | `unbounded_*` | share of people for whom the set is unbounded (radius ≥ σ_min) |
 | `max_identity_err` | largest violation of m0 − m̃ = A⁻¹(D − D̄)m̃; should be at machine precision |
 | `proj_violations`, `proj_pyth_violations` | failures of the projection inequality (Prop 6 f); should be 0 |
