@@ -35,6 +35,11 @@ SE = 0.01
 
 POPULATION_SEED = 15000
 
+# Rejection sampling gives up after this many attempts. With the parameters
+# above a draw is accepted within a few tries; hitting the limit means the
+# parameters make stable Jacobians practically impossible.
+MAX_TRIES = 10_000
+
 
 @dataclass(frozen=True)
 class Population:
@@ -53,10 +58,12 @@ def random_unit_alteration(rng, Pperp):
 
 def build_population(seed=POPULATION_SEED):
     g0 = np.random.default_rng(seed)
-    while True:
+    for _ in range(MAX_TRIES):
         Apop = -(1.2 * np.eye(P) + 0.25 * g0.standard_normal((P, P)))
         if np.all(np.linalg.eigvals(Apop).real < -0.4):
             break
+    else:
+        raise RuntimeError("no stable population Jacobian after %d tries" % MAX_TRIES)
     Bmat = g0.standard_normal((P, NC)) * 0.5
     Lq, _ = np.linalg.qr(g0.standard_normal((P, K)))
     Pperp = np.eye(P) - Lq @ Lq.T
@@ -90,7 +97,7 @@ def draw_person(rng, common, specific, pop=POPULATION):
       m0  true reference state, -A^-1 g
     """
     cov = rng.standard_normal(NC)
-    while True:
+    for _ in range(MAX_TRIES):
         A = pop.Apop + SA * rng.standard_normal((P, P))
         if np.all(np.linalg.eigvals(A).real < -0.3):
             # Draw order matters: the unit alteration first, then its scale.
@@ -99,6 +106,9 @@ def draw_person(rng, common, specific, pop=POPULATION):
             Ap = A + D
             if singular_values(Ap)[-1] > 1e-3 and np.linalg.eigvals(Ap).real.max() < -0.05:
                 break
+    else:
+        raise RuntimeError("no acceptable person after %d tries (common=%g, specific=%g)"
+                           % (MAX_TRIES, common, specific))
     g = 1.6 + pop.Bmat @ cov + SG * rng.standard_normal(P)
     return dict(c=cov, A=A, g=g, D=D, Ap=Ap, m0=-np.linalg.solve(A, g))
 

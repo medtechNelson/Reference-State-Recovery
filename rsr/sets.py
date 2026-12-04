@@ -32,12 +32,17 @@ class Ellipsoid(NamedTuple):
         """Exact range of each coordinate over the ellipsoid (Prop 3 i).
 
         Returns an array of shape (p, 2) with the lower and upper bound per row.
+        Raises ValueError for an empty ellipsoid (R2 < 0).
         """
+        if self.is_empty:
+            raise ValueError("ellipsoid is empty (R2 < 0); it has no coordinate ranges")
         half = np.sqrt(self.R2 * np.diag(self.L_inv))
         return np.column_stack([self.centre - half, self.centre + half])
 
     def boundary_2d(self, idx, n_points=200):
         """Points on the boundary of the projection (shadow) onto coordinates idx."""
+        if self.is_empty:
+            raise ValueError("ellipsoid is empty (R2 < 0); it has no boundary")
         S = np.ix_(idx, idx)
         C = np.linalg.inv(self.L_inv[S])
         w, V = np.linalg.eigh(C)
@@ -82,13 +87,16 @@ def contains(e: Optional[Ellipsoid], m, tol=1e-12):
     return bool(e.R2 >= 0 and d @ e.L @ d <= e.R2 + tol)
 
 
-def project(x, e: Ellipsoid, n_bisect=200):
+def project(x, e: Optional[Ellipsoid], n_bisect=200):
     """Euclidean projection of x onto the ellipsoid.
 
     Solves for the Lagrange multiplier mu >= 0 by bisection in the eigenbasis
-    of L. An empty ellipsoid (R2 < 0) returns its centre.
+    of L. An unbounded set (None) returns x unchanged; an empty ellipsoid
+    (R2 < 0) returns its centre.
     """
-    if e.R2 < 0:
+    if e is None:
+        return x
+    if e.is_empty:
         return e.centre
     if contains(e, x, tol=0.0):
         return x

@@ -123,6 +123,8 @@ def summarise(theta_deg, out, proj_n, proj_viol, proj_pyth_viol):
         return float(np.mean(~np.isfinite(out[k])))
 
     err_plug, err_cent = np.array(out["err_plug"]), np.array(out["err_cent"])
+    if len(err_plug) == 0:
+        raise RuntimeError("theta=%s: every test person was skipped; nothing to summarise" % theta_deg)
     return dict(
         theta_deg=theta_deg,
         common_share=float(np.cos(np.deg2rad(theta_deg)) ** 2),

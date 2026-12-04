@@ -12,7 +12,7 @@ rsr/                 the method and the simulated population
 exp16.py             main experiment: accuracy of the cohort-centred estimate vs. the plug-in
 example.py           worked example: one cohort, ten new patients, figure
 results/             committed outputs (results16.json, example_results.json, worked_example.png)
-tests/               pytest suite
+tests/               pytest suite (also run by GitHub Actions on every push)
 ```
 
 ## Running
@@ -39,7 +39,7 @@ python3 -m pytest -q
 
 ## Reproducibility
 
-All randomness comes from fixed seeds: 15000 for the population, 16000 + i for the i-th angle in `exp16.py`, and 2024 in `example.py`. Running either script regenerates the committed files byte for byte (checked with NumPy 2.x). The order of the random draws in `rsr/simulation.py` is part of that contract, so change it only if you intend to regenerate the results.
+All randomness comes from fixed seeds: 15000 for the population, 16000 + i for the i-th angle in `exp16.py`, and 2024 in `example.py`. Running either script regenerates the committed files byte for byte (checked with Python 3.13, NumPy 2.5.3, matplotlib 3.11.2). Another BLAS/LAPACK build can change the last digit of some floats, so the tests compare against the committed results with a relative tolerance of 1e-9 rather than byte for byte. The order of the random draws in `rsr/simulation.py` is part of that contract, so change it only if you intend to regenerate the results.
 
 ## What exp16 reports
 

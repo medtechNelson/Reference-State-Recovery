@@ -44,10 +44,10 @@ def plot(first, path):
     q, m_plug, m_rsr, e_cent, e_plug = first
     m0, idx = q["m0"], [0, 1]
     fig, ax = plt.subplots(figsize=(6.2, 5.0), dpi=200)
-    if e_plug is not None:
+    if e_plug is not None and not e_plug.is_empty:
         a = e_plug.boundary_2d(idx)
         ax.fill(a[:, 0], a[:, 1], color="#cfd8e3", label="Norm-class set (spread about zero)")
-    if e_cent is not None:
+    if e_cent is not None and not e_cent.is_empty:
         b = e_cent.boundary_2d(idx)
         ax.fill(b[:, 0], b[:, 1], color="#7fa6cf", alpha=0.8,
                 label="Centred set (spread about the cohort's typical alteration)")
@@ -92,9 +92,10 @@ def main():
     print("  true reference m0        ", m0)
     print("  adapted state (plug-in)  ", m_plug, "  relative error %.1f%%" % (100 * rows[0]["err_plug"]))
     print("  RSR estimate (centred)   ", m_rsr, "  relative error %.1f%%" % (100 * rows[0]["err_rsr"]))
-    if e_cent is None:
+    if e_cent is None or e_cent.is_empty:
         ranges = None
-        print("  centred set is unbounded for this person; no per-variable ranges")
+        print("  centred set is %s for this person; no per-variable ranges"
+              % ("unbounded" if e_cent is None else "empty"))
     else:
         ranges = e_cent.coordinate_ranges()
         print("  per-variable range in the centred set (Prop 3 i):")

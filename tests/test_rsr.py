@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import exp16  # noqa: E402
-from rsr.sets import conformal_quantile, contains, ellipsoid, project  # noqa: E402
+from rsr.sets import Ellipsoid, conformal_quantile, contains, ellipsoid, project  # noqa: E402
 from rsr.simulation import P, POPULATION, alteration_strengths, draw_person  # noqa: E402
 
 
@@ -84,4 +84,66 @@ def test_example_reproduces_committed_results(tmp_path, monkeypatch):
     example.main()
     with open(tmp_path / "example_results.json") as f:
         got = json.load(f)
-    assert got == expected
+    assert_matches(got, expected)
+
+
+def assert_matches(got, expected, rel=1e-9, path="result"):
+    """Compare JSON results: exact for ints/bools/None/strings, relative tolerance for floats.
+
+    Exact bytes are reproduced on the reference setup; the tolerance only
+    allows for last-digit differences from another BLAS/LAPACK build.
+    """
+    if isinstance(expected, dict):
+        assert isinstance(got, dict) and got.keys() == expected.keys(), path
+        for k in expected:
+            assert_matches(got[k], expected[k], rel, "%s.%s" % (path, k))
+    elif isinstance(expected, list):
+        assert isinstance(got, list) and len(got) == len(expected), path
+        for i, (g, e) in enumerate(zip(got, expected)):
+            assert_matches(g, e, rel, "%s[%d]" % (path, i))
+    elif isinstance(expected, float):
+        assert got == pytest.approx(expected, rel=rel, abs=1e-12), path
+    else:
+        assert got == expected and type(got) is type(expected), path
+
+
+def test_exp16_reproduces_committed_theta0():
+    with open(os.path.join(ROOT, "results", "results16.json")) as f:
+        expected = json.load(f)["0"]
+    got = exp16.run(0, exp16.BASE_SEED)
+    assert_matches(got, expected)
+
+
+def _empty_ellipsoid():
+    I = np.eye(P)
+    return Ellipsoid(np.zeros(P), -1.0, I, I)
+
+
+def test_empty_and_unbounded_sets():
+    e = _empty_ellipsoid()
+    x = np.ones(P)
+    assert e.is_empty
+    assert not contains(e, x)
+    assert np.array_equal(project(x, e), e.centre)
+    with pytest.raises(ValueError):
+        e.coordinate_ranges()
+    with pytest.raises(ValueError):
+        e.boundary_2d([0, 1])
+    # unbounded set: contains everything, projection is the identity
+    assert contains(None, x)
+    assert project(x, None) is x
+
+
+def test_ellipsoid_unbounded_when_radius_too_large():
+    rng = np.random.default_rng(3)
+    q = draw_person(rng, *alteration_strengths(30))
+    big = 2 * np.linalg.svd(q["Ap"], compute_uv=False)[-1]
+    assert ellipsoid(q["Ap"], q["g"], big) is None
+
+
+def test_rejection_sampling_gives_up(monkeypatch):
+    import rsr.simulation as sim
+    monkeypatch.setattr(sim, "MAX_TRIES", 3)
+    rng = np.random.default_rng(4)
+    with pytest.raises(RuntimeError):
+        sim.draw_person(rng, 50.0, 0.0)   # alteration far too large to stay stable
