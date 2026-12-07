@@ -1,5 +1,16 @@
-# Route 1
+# Route 1 — the person's own visits
 
-This folder documents the first of the three routes proposed for reference-state recovery. Use this README for the Route 1 overview, assumptions, and route-specific materials.
+Route 1 recovers the healthy system from repeated measurements of the same person after onset. It assumes that the dynamics matrix and forcing drift from their healthy values according to a low-rank time model:
 
-The project overview and repository-wide run instructions are in the [root README](../README.md).
+```text
+A′(s) = A + Σ φⱼ(s)Gⱼ
+g̃(s) = g + Σ φⱼ(s)hⱼ
+```
+
+The post-onset visits provide `A′(sₖ)` and `g̃(sₖ)`. If the drift directions are low rank, combinations that annihilate every pair `(Gⱼ, hⱼ)` are preserved. Each such combination gives an exact equation for `m₀`.
+
+## What anchors the drift
+
+With a known onset date and growth law `φ(s)`, the visits can recover the healthy pair by extrapolating the dynamics and forcing to onset. With one recorded pre-onset component of `m₀`, the visits instead produce at most `p` candidates, where `p` is the number of state variables. Without either anchor, even two visits along a single drift direction leave a curve of candidate healthy systems.
+
+The paper also gives a rank-`r` residual check for departures from the drift model and an error bound when the trajectory is only approximately linear. The assumptions are person-specific; no cohort is needed. This route is described in paper §5.

@@ -1,14 +1,15 @@
-# Main project overview
+# Shared model
 
-Reference State Recovery (RSR) proposes three routes for recovering an unobserved reference state. The repository root README is the main entry point for installation, usage, assumptions, and citation. This folder provides a project-level documentation entry separate from the route-specific documents.
+RSR defines the reference state as the equilibrium of the person's healthy system:
 
-## Folder map
+```text
+m₀ = −A⁻¹g
+```
 
-- [`../route-1/README.md`](../route-1/README.md) — Route 1 description and implementation status.
-- [`../route-2/README.md`](../route-2/README.md) — Route 2 description and map to the included code and outputs.
-- [`../route-3/README.md`](../route-3/README.md) — Route 3 description and implementation status.
-- [`../examples/README.md`](../examples/README.md) — worked example instructions.
-- [`../results/README.md`](../results/README.md) — output files and regeneration commands.
-- [`../src/README.md`](../src/README.md) — source package map.
+Here, `A` is the healthy dynamics matrix and `g` is the healthy forcing. After onset, the observed system is (`A′`, `g̃`), with equilibrium `mₐ = −A′⁻¹g̃`. One post-onset equilibrium does not determine the unobserved pair (`A`, `g`). The paper's three routes supply the missing information in different ways.
 
-The repository is organized around all three routes proposed in the paper. Route-specific documentation lives in each route folder; the included simulation and worked example demonstrate Route 2.
+- [Route 1](../route-1/README.md) uses the person's repeated post-onset dynamics and an assumed drift law.
+- [Route 2](../route-2/README.md) uses a qualifying cohort's pre-onset and post-onset changes.
+- [Route 3](../route-3/README.md) uses constraints from records and laws specific to the person.
+
+The route summaries are based on §§5–7 of the paper. The runnable code in this repository is under [src/](../src/README.md) and demonstrates the linear alteration-centred Route 2 case.

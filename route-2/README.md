@@ -1,11 +1,13 @@
-# Route 2
+# Route 2 — one visit and a qualifying cohort
 
-Route 2 estimates a person's unobserved reference state from one altered observation and a qualifying cohort with observations before and after onset. The current experiment studies the linear, alteration-centred case.
+Route 2 uses one post-onset observation for the person and a cohort observed both before and after onset. Cohort members supply the distribution of disease-related changes that the person's one visit cannot reveal.
 
-## Included implementation
+## Cohort requirements
 
-- [`../src/reference_state_recovery/exp16.py`](../src/reference_state_recovery/exp16.py) — simulation across seven alteration settings.
-- [`../examples/worked_example.py`](../examples/worked_example.py) — worked example with estimation and calibration cohorts and ten new people.
-- [`../results/`](../results/) — reference simulation summaries and worked-example outputs.
+Cohort members must have the same disease, population, variables, and scaling as the person, and must be observed on both sides of onset. The person's changes must be exchangeable with the cohort's changes. The paper also requires covariate, stage, and treatment matching where those factors affect the alteration. Selection rules are to be fixed before computing alterations; held-out checks test preserved structure and transfer between cohorts.
 
-The implementation uses simulated data and does not validate the method on patient data. Its assumptions and run instructions are documented in the [root README](../README.md).
+## Estimates and set
+
+The paper gives two estimators: one centres the altered matrix and forcing on cohort changes; the other centres the residual and state change, with a shrinkage parameter balancing the person's dynamics against cohort information. Held-out cohort members select between these forms and the adapted state. Conformal bounds give a set-valued report when the exchangeability assumptions hold. The guarantee depends on the alteration spread and the smallest singular value of the centred matrix.
+
+The code in this repository demonstrates the linear, alteration-centred case across seven simulated alteration settings. It does not implement the full set of cohort channels or validate them on patient data. See paper §6 and the root README for run instructions.
