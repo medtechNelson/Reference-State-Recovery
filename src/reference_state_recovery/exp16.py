@@ -1,10 +1,16 @@
-"""exp16: accuracy of the cohort-centred RSR estimate.
-Checks (1) the exact identity m0 - mt = A^-1 (Delta - D) mt, (2) the projection inequality (Prop 6 f),
-(3) how the gain over the plug-in depends on the share of the alteration that people have in common.
-Run: python3 -I exp16.py  (writes results16.json next to it)."""
-import json, os
+"""Reproduce the paper's linear, alteration-centred Route 2 experiment.
+
+The experiment checks the exact error identity, projection inequality, and how
+estimation error and set coverage vary with the shared alteration fraction.
+Run ``python -m reference_state_recovery.exp16`` from an installed checkout,
+or execute this file directly from the repository root.
+"""
+import argparse
+import json
+import os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
+RESULTS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "results"))
 P, K, NC, SA, SG, ALPHA = 4, 2, 3, 0.15, 0.3, 0.1
 R_COH, N_TEST, N_EST, N_CAL, SE, KAPPA = 40, 75, 200, 200, 0.01, 0.30
 sig = lambda M: np.linalg.svd(M, compute_uv=False)
@@ -64,7 +70,7 @@ def project(x, e):
 def run(theta_deg, seed):
     rng = np.random.default_rng(seed); th = np.deg2rad(theta_deg)
     cs, hs = KAPPA*np.cos(th), KAPPA*np.sin(th)
-    out = dict(err_plug=[], err_cent=[], err_cov=[], err_cov_proj=[], xi_ratio=[], bnd_plug=[], bnd_cent=[], cov_cent=[], cov_plug=[],
+    out = dict(err_plug=[], err_cent=[], err_cov=[], err_cov_proj=[], xi_plug=[], xi_cent=[], xi_ratio=[], bnd_plug=[], bnd_cent=[], cov_cent=[], cov_plug=[],
                ident=[], proj_viol=0, proj_pyth_viol=0, proj_n=0, eps_over_rho=[])
     for r in range(R_COH):
         est = [draw(rng, cs, hs) for _ in range(N_EST)]; cal = [draw(rng, cs, hs) for _ in range(N_CAL)]
@@ -87,6 +93,7 @@ def run(theta_deg, seed):
             e_c = ell(At, g, eps); e_p = ell(Ap, g, rho)
             out["cov_cent"].append(inside(m0, e_c)); out["cov_plug"].append(inside(m0, e_p))
             xi = rho/sig(Ap)[-1]; xt = eps/sig(At)[-1]
+            out["xi_plug"].append(xi); out["xi_cent"].append(xt)
             out["xi_ratio"].append(xt/xi); out["eps_over_rho"].append(eps/rho)
             out["bnd_plug"].append(xi/(1-xi) if xi < 1 else np.inf); out["bnd_cent"].append(xt/(1-xt) if xt < 1 else np.inf)
             if e_c is not None and inside(m0, e_c):
@@ -101,16 +108,32 @@ def run(theta_deg, seed):
         med_err_plug=med("err_plug"), med_err_cent=med("err_cent"), err_ratio=med("err_cent")/med("err_plug"),
         frac_cent_beats_plug=float(np.mean(np.array(out["err_cent"]) < np.array(out["err_plug"]))),
         med_err_cov=med("err_cov"), med_err_cov_proj=med("err_cov_proj"),
+        med_xi_plug=med("xi_plug"), med_xi_cent=med("xi_cent"),
         med_xi_ratio=med("xi_ratio"), med_eps_over_rho=med("eps_over_rho"),
         unbounded_plug=float(np.mean(~np.isfinite(out["bnd_plug"]))), unbounded_cent=float(np.mean(~np.isfinite(out["bnd_cent"]))),
         med_bound_plug=fin("bnd_plug"), med_bound_cent=fin("bnd_cent"),
         coverage_cent=float(np.mean(out["cov_cent"])), coverage_plug=float(np.mean(out["cov_plug"])),
         max_identity_err=float(np.max(out["ident"])), proj_n=out["proj_n"], proj_violations=out["proj_viol"], proj_pyth_violations=out["proj_pyth_viol"])
 
-if __name__ == "__main__":
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        default=os.path.join(RESULTS_DIR, "simulation_results.json"),
+        help="JSON output path (default: %(default)s)",
+    )
+    args = parser.parse_args(argv)
     res = {}
     for i, th in enumerate([0, 15, 30, 45, 60, 75, 90]):
         res[str(th)] = run(th, 16000+i); r = res[str(th)]
         print(th, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k in
-              ("med_err_plug", "med_err_cent", "err_ratio", "med_xi_ratio", "med_eps_over_rho", "coverage_cent", "max_identity_err", "proj_violations", "proj_n", "unbounded_plug", "unbounded_cent")}, flush=True)
-    json.dump(res, open(os.path.join(HERE, "results16.json"), "w"), indent=1)
+              ("med_err_plug", "med_err_cent", "err_ratio", "med_xi_plug", "med_xi_cent", "med_xi_ratio", "med_eps_over_rho", "coverage_cent", "max_identity_err", "proj_violations", "proj_n", "unbounded_plug", "unbounded_cent")}, flush=True)
+    output_path = os.path.abspath(args.output)
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w") as f:
+        json.dump(res, f, indent=1)
+    print(f"Wrote {output_path}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,9 +1,12 @@
-"""Worked example: one cohort, one new patient, estimate and recover the reference state.
-Uses the exp16 generator (p = 4, 75% of the alteration common by squared size). Run: python3 example.py"""
-import importlib.util, json, os
+"""Worked example: one cohort and ten new people. Run from the repository root."""
+import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sp = importlib.util.spec_from_file_location("exp16", os.path.join(HERE, "exp16.py")); E = importlib.util.module_from_spec(sp); sp.loader.exec_module(E)
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, "src")
+RESULTS_DIR = os.path.join(ROOT, "results")
+sys.path.insert(0, SRC)
+from reference_state_recovery import exp16 as E
 np.set_printoptions(precision=3, suppress=True)
 th = np.deg2rad(30.0); cs, hs = E.KAPPA*np.cos(th), E.KAPPA*np.sin(th)
 rng = np.random.default_rng(2024)
@@ -32,6 +35,16 @@ for j in range(E.P):
 print("\n10 new people: plug-in error, RSR error, reference inside centred set, inside plug-in set")
 for r in rows: print("  %5.1f%%  %5.1f%%   %s   %s" % (100*r[0], 100*r[1], r[2], r[3]))
 print("  median error  plug-in %.1f%%  RSR %.1f%%" % (100*np.median([r[0] for r in rows]), 100*np.median([r[1] for r in rows])))
+import json as _j
+_c, _R2, _L, _Li = ec
+_rng = []
+for j in range(E.P):
+    w = np.zeros(E.P); w[j] = 1; half = float(np.sqrt(_R2*(w@_Li@w))); _rng.append([float(_c[j]-half), float(_c[j]+half)])
+_j.dump(dict(rho_hat=float(rho), eps_hat=float(eps), m0=m0.tolist(), plug_in=mp.tolist(), rsr=mc.tolist(),
+    err_plug=float(np.linalg.norm(mp-m0)/np.linalg.norm(m0)), err_rsr=float(np.linalg.norm(mc-m0)/np.linalg.norm(m0)), ranges=_rng,
+    ten=[dict(err_plug=float(r[0]), err_rsr=float(r[1]), in_centred=bool(r[2]), in_plugin_set=bool(r[3])) for r in rows],
+    median_plug=float(np.median([r[0] for r in rows])), median_rsr=float(np.median([r[1] for r in rows]))),
+    open(os.path.join(RESULTS_DIR, "worked_example_results.json"), "w"), indent=1)
 # figure: coordinates 1 and 2
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 def ellipse(e, idx):
@@ -48,4 +61,4 @@ ax.plot(*mc[idx], "o", color="#1f5fa8", ms=8, label="RSR estimate")
 ax.plot(*m0[idx], "*", color="#c0392b", ms=15, label="True reference")
 ax.set_xlabel("Regulated variable 1"); ax.set_ylabel("Regulated variable 2"); ax.set_aspect("equal", adjustable="datalim")
 ax.legend(frameon=False, fontsize=7.5, loc="best"); ax.spines[["top", "right"]].set_visible(False)
-fig.tight_layout(); fig.savefig(os.path.join(HERE, "worked_example.png"))
+fig.tight_layout(); fig.savefig(os.path.join(RESULTS_DIR, "worked_example.png"))

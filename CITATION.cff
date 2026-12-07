@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline"
+authors:
+  - family-names: Igbiriki
+    given-names: Nelson Dorbo
