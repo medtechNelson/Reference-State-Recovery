@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "reference-state-recovery"
 version = "0.1.0"
-description = "Linear simulation of set-valued reference state recovery"
+description = "Route 2 simulation for Reference State Recovery, a proposed three-route framework for set-valued counterfactual baseline estimation"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.23", "matplotlib>=3.6"]

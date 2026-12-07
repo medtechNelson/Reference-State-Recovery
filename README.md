@@ -1,19 +1,41 @@
 # Reference State Recovery
 
-This repository reproduces one linear simulation from Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*. The simulation studies Route 2: estimate a person's disease-free reference from one altered visit and a qualifying cohort observed both before and after onset. It is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
+Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*, proposes three routes for recovering an unobserved reference state. This repository currently reproduces a linear simulation for **Route 2**: estimate a person's disease-free reference from one altered visit and a qualifying cohort observed both before and after onset. The other routes are represented in the documentation structure, but are not implemented here. This is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
+
+## The three proposed routes
+
+Route descriptions and their documentation are organized under [`docs/routes/`](docs/routes/):
+
+| Route | Documentation | Repository implementation |
+| --- | --- | --- |
+| Route 1 | [`docs/routes/route-1/README.md`](docs/routes/route-1/README.md) | Not included in this repository |
+| Route 2 | [`docs/routes/route-2/README.md`](docs/routes/route-2/README.md) | Linear simulation and worked example |
+| Route 3 | [`docs/routes/route-3/README.md`](docs/routes/route-3/README.md) | Not included in this repository |
+
+The route folders provide a place for route-specific notes, methods, and future artifacts. The current scripts and outputs remain at the paths shown below and belong to Route 2.
 
 ## Repository contents
 
 ```text
 .
 ├── examples/
+│   ├── README.md                    # Example usage and generated outputs
 │   └── worked_example.py             # One cohort and ten new people
+├── docs/
+│   └── routes/
+│       ├── route-1/README.md         # Route 1 documentation
+│       ├── route-2/README.md         # Route 2 documentation and implementation map
+│       └── route-3/README.md         # Route 3 documentation
 ├── results/
+│   ├── README.md                    # Result files and regeneration commands
 │   ├── simulation_results.json       # Simulation summary across seven settings
 │   ├── worked_example_results.json   # Numerical output from the example
 │   └── worked_example.png            # Two-dimensional set visualization (generated)
-├── src/reference_state_recovery/
-│   └── exp16.py                      # Simulation model and experiment
+├── src/
+│   ├── README.md                    # Source package map
+│   └── reference_state_recovery/
+│       ├── __init__.py
+│       └── exp16.py                  # Simulation model and experiment
 ├── LICENSE
 ├── README.md
 ├── requirements.txt
@@ -64,7 +86,7 @@ The example uses a fixed random seed (`2024`) and can be run independently of th
 
 ## Assumptions and interpretation
 
-The simulation follows the paper's linear alteration-centred Route 2 case. Its estimation cohort, calibration cohort, and held-out people are drawn from the same alteration distribution, representing the exchangeability requirement in the paper. A cohort with shifted severity, direction, or a missing subgroup can lose coverage. The simulation also fixes the forcing across healthy and altered systems (`b = 0`) and generates stable systems with a preserved subspace. These are simulation choices, not general properties of disease.
+The Route 2 simulation follows the paper's linear alteration-centred case. Its estimation cohort, calibration cohort, and held-out people are drawn from the same alteration distribution, representing the exchangeability requirement in the paper. A cohort with shifted severity, direction, or a missing subgroup can lose coverage. The simulation also fixes the forcing across healthy and altered systems (`b = 0`) and generates stable systems with a preserved subspace. These are simulation choices, not general properties of disease.
 
 The sets use a finite-sample calibration quantile with nominal miscoverage `alpha = 0.1`. Coverage depends on exchangeability and the stated model. `med_xi_plug` and `med_xi_cent` report the median relative error guarantees for the plug-in and centred estimates. A smaller guarantee does not mean the centred estimate has smaller error for every person. The paper's broader benchmark also reports settings where Route 2 does not outperform a healthy-population average.
 
