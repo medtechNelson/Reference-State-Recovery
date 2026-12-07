@@ -4,28 +4,31 @@ Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an 
 
 ## The three proposed routes
 
-Route descriptions and their documentation are organized under [`docs/routes/`](docs/routes/):
+Each route has its own top-level folder and README with its description and repository status. The [`main/`](main/README.md) folder contains the project overview.
 
 | Route | Documentation | Repository implementation |
 | --- | --- | --- |
-| Route 1 | [`docs/routes/route-1/README.md`](docs/routes/route-1/README.md) | Not included in this repository |
-| Route 2 | [`docs/routes/route-2/README.md`](docs/routes/route-2/README.md) | Linear simulation and worked example |
-| Route 3 | [`docs/routes/route-3/README.md`](docs/routes/route-3/README.md) | Not included in this repository |
+| Route 1 | [`route-1/README.md`](route-1/README.md) | No implementation in this repository |
+| Route 2 | [`route-2/README.md`](route-2/README.md) | Linear simulation and worked example |
+| Route 3 | [`route-3/README.md`](route-3/README.md) | No implementation in this repository |
 
-The route folders provide a place for route-specific notes, methods, and future artifacts. The current scripts and outputs remain at the paths shown below and belong to Route 2.
+The route folders contain route-specific documentation. The current scripts and outputs remain at the paths shown below and belong to Route 2.
 
 ## Repository contents
 
 ```text
 .
+├── main/
+│   └── README.md                    # Project overview and folder map
+├── route-1/
+│   └── README.md                    # Route 1 description and status
+├── route-2/
+│   └── README.md                    # Route 2 description and implementation map
+├── route-3/
+│   └── README.md                    # Route 3 description and status
 ├── examples/
 │   ├── README.md                    # Example usage and generated outputs
 │   └── worked_example.py             # One cohort and ten new people
-├── docs/
-│   └── routes/
-│       ├── route-1/README.md         # Route 1 documentation
-│       ├── route-2/README.md         # Route 2 documentation and implementation map
-│       └── route-3/README.md         # Route 3 documentation
 ├── results/
 │   ├── README.md                    # Result files and regeneration commands
 │   ├── simulation_results.json       # Simulation summary across seven settings
