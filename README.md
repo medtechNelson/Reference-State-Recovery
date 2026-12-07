@@ -1,6 +1,6 @@
 # Reference State Recovery
 
-This repository reproduces one linear simulation from Nelson Dorbo Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*. The simulation studies Route 2: estimate a person's disease-free reference from one altered visit and a qualifying cohort observed both before and after onset. It is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
+This repository reproduces one linear simulation from Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*. The simulation studies Route 2: estimate a person's disease-free reference from one altered visit and a qualifying cohort observed both before and after onset. It is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
 
 ## Repository contents
 
