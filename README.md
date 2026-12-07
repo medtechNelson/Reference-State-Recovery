@@ -1,18 +1,18 @@
 # Reference State Recovery
 
-Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*, proposes **three routes** for recovering an unobserved reference state. The repository documentation is organized into [`main/`](main/README.md), [`route-1/`](route-1/README.md), [`route-2/`](route-2/README.md), and [`route-3/`](route-3/README.md). This repository includes a linear simulation and worked example for **Route 2**; Routes 1 and 3 are proposed in the paper but have no implementations here. This is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
+Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*, proposes **Routes 1–3** for recovering an unobserved reference state. This repository presents RSR as a three-route approach, with project documentation organized into [`main/`](main/README.md), [`route-1/`](route-1/README.md), [`route-2/`](route-2/README.md), and [`route-3/`](route-3/README.md). The included simulation and worked example demonstrate Route 2. This is a methods demonstration with simulated data, not a clinical tool or validation on patient data.
 
 ## The three proposed routes
 
 Each route has its own top-level folder and README with its description and repository status. The [`main/`](main/README.md) folder contains the project overview.
 
-| Route | Documentation | Repository implementation |
+| Route | Folder | Materials |
 | --- | --- | --- |
-| Route 1 | [`route-1/README.md`](route-1/README.md) | No implementation in this repository |
-| Route 2 | [`route-2/README.md`](route-2/README.md) | Linear simulation and worked example |
-| Route 3 | [`route-3/README.md`](route-3/README.md) | No implementation in this repository |
+| Route 1 | [`route-1/`](route-1/README.md) | Route documentation |
+| Route 2 | [`route-2/`](route-2/README.md) | Route documentation, linear simulation, and worked example |
+| Route 3 | [`route-3/`](route-3/README.md) | Route documentation |
 
-The route folders contain route-specific documentation. The current scripts and outputs remain at the paths shown below and belong to Route 2.
+The route folders organize documentation for all three proposed routes. The simulation and worked example in the repository demonstrate Route 2.
 
 ## Repository contents
 

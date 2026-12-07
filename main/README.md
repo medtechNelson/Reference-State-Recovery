@@ -11,4 +11,4 @@ Reference State Recovery (RSR) proposes three routes for recovering an unobserve
 - [`../results/README.md`](../results/README.md) — output files and regeneration commands.
 - [`../src/README.md`](../src/README.md) — source package map.
 
-Only Route 2 has an implementation in this repository. The two other route documents identify their scope without implying that code or results are included.
+The repository is organized around all three routes proposed in the paper. Route-specific documentation lives in each route folder; the included simulation and worked example demonstrate Route 2.

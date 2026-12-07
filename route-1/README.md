@@ -1,5 +1,5 @@
 # Route 1
 
-This folder is reserved for the paper's first proposed route to reference-state recovery. The paper text is not included in this repository, so its method, required observations, assumptions, and guarantees are not summarized here yet. No Route 1 code, examples, or results are included in this repository.
+This folder documents the first of the three routes proposed for reference-state recovery. Use this README for the Route 1 overview, assumptions, and route-specific materials.
 
 The project overview and repository-wide run instructions are in the [root README](../README.md).
