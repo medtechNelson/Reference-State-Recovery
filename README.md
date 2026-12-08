@@ -14,6 +14,7 @@ Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an 
 
 - [main/](main/README.md) — shared reference-state model and how the three routes supply missing information.
 - [src/](src/README.md) — installable Python package with simulations for all three routes.
+- [lean/](lean/README.md) — Lean formalization of the shared equilibrium identity and structural route claims.
 - [examples/](examples/README.md) — one-cohort worked example for Route 2.
 - [results/](results/README.md) — saved simulation summaries and worked-example output.
 
@@ -42,6 +43,17 @@ python3 src/reference_state_recovery/exp16.py
 ## Run the Route 1 and Route 3 demonstrations
 
 After installing the package, run `rsr-route1-simulate` for repeated-visit extrapolation and `rsr-route3-simulate` for personal evidence constraints. Each writes a JSON summary under `results/`; use `--output PATH` to choose another location. Route 1 assumes a known quadratic drift basis. Route 3 uses exact independent linear constraints. Both are toy demonstrations of their stated assumptions, not clinical validation. See [route-1/](route-1/README.md) and [route-3/](route-3/README.md) for details.
+
+## Build the Lean formal model
+
+The Lean project formalizes structural identities used by the route demonstrations; it does not reproduce their Monte Carlo simulations. After installing Lean, build it with:
+
+```bash
+cd lean
+lake build
+```
+
+See [lean/](lean/README.md) for the formalization scope and pinned toolchain.
 
 ## Run the worked example
 
