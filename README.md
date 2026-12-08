@@ -1,6 +1,6 @@
 # Reference State Recovery
 
-Nelson  Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*, proposes three ways to recover a person's unobserved disease-free reference state. This repository organizes the material into a shared model and one folder per route. Its simulation and worked example are a computational demonstration of Route 2; they do not validate RSR on patient data.
+Nelson Igbiriki's paper, *Reference State Recovery: Set-Valued Estimation of an Unobserved Counterfactual Baseline*, proposes three ways to recover a person's unobserved disease-free reference state. This repository organizes the material into a shared model and one folder per route, with computational simulations for all three routes and a worked example for Route 2. These demonstrations do not validate RSR on patient data.
 
 ## The three routes
 

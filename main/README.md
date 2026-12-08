@@ -12,4 +12,4 @@ Here, `A` is the healthy dynamics matrix and `g` is the healthy forcing. After o
 - [Route 2](../route-2/README.md) uses a qualifying cohort's pre-onset and post-onset changes.
 - [Route 3](../route-3/README.md) uses constraints from records and laws specific to the person.
 
-The route summaries are based on §§5–7 of the paper. The runnable code in this repository is under [src/](../src/README.md) and demonstrates the linear alteration-centred Route 2 case.
+The route summaries are based on §§5–7 of the paper. The runnable code in this repository is under [src/](../src/README.md) and includes Route 1 repeated-visit extrapolation, the linear alteration-centred Route 2 cohort simulation, and Route 3 personal evidence constraints.
