@@ -1,0 +1,56 @@
+{
+  "route": 3,
+  "seed": 15003,
+  "state_dimension": 4,
+  "evidence_model": "independent exact linear constraints H m0 = y",
+  "results_by_channel_count": {
+    "0": {
+      "channels": 0,
+      "replicates": 500,
+      "median_constraint_rank": 0.0,
+      "median_remaining_dimension": 4.0,
+      "fraction_fully_identified": 0.0,
+      "median_relative_least_squares_error": 1.0
+    },
+    "1": {
+      "channels": 1,
+      "replicates": 500,
+      "median_constraint_rank": 1.0,
+      "median_remaining_dimension": 3.0,
+      "fraction_fully_identified": 0.0,
+      "median_relative_least_squares_error": 0.907471956942532
+    },
+    "2": {
+      "channels": 2,
+      "replicates": 500,
+      "median_constraint_rank": 2.0,
+      "median_remaining_dimension": 2.0,
+      "fraction_fully_identified": 0.0,
+      "median_relative_least_squares_error": 0.7033683929228736
+    },
+    "3": {
+      "channels": 3,
+      "replicates": 500,
+      "median_constraint_rank": 3.0,
+      "median_remaining_dimension": 1.0,
+      "fraction_fully_identified": 0.0,
+      "median_relative_least_squares_error": 0.43147177505149414
+    },
+    "4": {
+      "channels": 4,
+      "replicates": 500,
+      "median_constraint_rank": 4.0,
+      "median_remaining_dimension": 0.0,
+      "fraction_fully_identified": 1.0,
+      "median_relative_least_squares_error": 9.352623428854774e-16
+    },
+    "6": {
+      "channels": 6,
+      "replicates": 500,
+      "median_constraint_rank": 4.0,
+      "median_remaining_dimension": 0.0,
+      "fraction_fully_identified": 1.0,
+      "median_relative_least_squares_error": 7.246556534635057e-16
+    }
+  }
+}

@@ -5,13 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "reference-state-recovery"
 version = "0.1.0"
-description = "Route 2 simulation for Reference State Recovery, a proposed three-route framework for set-valued counterfactual baseline estimation"
+description = "Simulations for three routes in Reference State Recovery, a framework for set-valued counterfactual baseline estimation"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.23", "matplotlib>=3.6"]
 
 [project.scripts]
 rsr-simulate = "reference_state_recovery.exp16:main"
+rsr-route1-simulate = "reference_state_recovery.route1:main"
+rsr-route3-simulate = "reference_state_recovery.route3:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
