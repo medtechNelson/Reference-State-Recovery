@@ -3,6 +3,8 @@ name: Run RSR simulation
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,12 +26,21 @@ jobs:
       - name: Install package
         run: python -m pip install .
 
-      - name: Run simulation
+      - name: Test Route 1 and Route 3 behavior
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Route 1 simulation
+        run: rsr-route1-simulate --replicates 5 --output ci-results/route1_simulation_results.json
+
+      - name: Run Route 2 simulation
         run: rsr-simulate --output ci-results/simulation_results.json
+
+      - name: Run Route 3 simulation
+        run: rsr-route3-simulate --replicates 5 --output ci-results/route3_simulation_results.json
 
       - name: Upload simulation results
         uses: actions/upload-artifact@v7
         with:
           name: simulation-results-${{ github.sha }}
-          path: ci-results/simulation_results.json
+          path: ci-results/*.json
           if-no-files-found: error

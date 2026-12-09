@@ -55,6 +55,16 @@ lake build
 
 See [lean/](lean/README.md) for the formalization scope and pinned toolchain.
 
+## Run Python checks
+
+After installing the package, run the quick tests with:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The simulation workflow also runs Route 1 and Route 3 smoke simulations alongside Route 2.
+
 ## Run the worked example
 
 ```bash

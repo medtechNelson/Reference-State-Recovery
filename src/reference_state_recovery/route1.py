@@ -51,6 +51,8 @@ def _one_run(rng, n_visits):
 
 
 def simulate(seed=SEED, replicates=REPLICATES):
+    if replicates <= 0:
+        raise ValueError("replicates must be a positive integer")
     rng = np.random.default_rng(seed)
     results = {}
     for n_visits in VISIT_COUNTS:
@@ -74,8 +76,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="results/route1_simulation_results.json")
     parser.add_argument("--seed", type=int, default=SEED)
-    parser.add_argument("--replicates", type=int, default=REPLICATES)
+    parser.add_argument(
+        "--replicates",
+        type=int,
+        default=REPLICATES,
+        help="number of independent runs per visit count (must be positive)",
+    )
     args = parser.parse_args(argv)
+    if args.replicates <= 0:
+        parser.error("--replicates must be a positive integer")
     result = simulate(args.seed, args.replicates)
     output = os.path.abspath(args.output)
     os.makedirs(os.path.dirname(output), exist_ok=True)
